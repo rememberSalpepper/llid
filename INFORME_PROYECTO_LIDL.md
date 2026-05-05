@@ -30,7 +30,7 @@ Despues de esa primera entrega, el caso evoluciono hacia un escenario de `Indust
   - Renca
 - Validar acceso mediante Bearer Token.
 - Cruzar demanda y stock para proyectar reposicion.
-- Resolver ejercicios funcionales del caso.
+- Mantener ejercicios funcionales del caso como documentacion separada.
 
 ## 3. Objetivo general
 
@@ -78,14 +78,14 @@ Cada area tiene:
 - boton para Google Drive
 - descarga del archivo Excel local
 
-Los enlaces SaaS pueden ser configurados desde la misma pagina y quedan almacenados en `localStorage`.
+Los enlaces SaaS, endpoints y tokens pueden configurarse desde la misma pagina o mediante `config.json`; no quedan secretos dentro del codigo fuente.
 
 ### 5.2 Panel de proveedores
 
 Se agrego un modulo para consumir en tiempo real la API de proveedores:
 
 - URL: `https://lorenzoc.cl/api/api.php`
-- Token: `lidl-proveedores-2024`
+- Token: `TOKEN_PROVEEDORES`
 
 Se consultan los cuatro proveedores y se muestran sus productos, stock y datos operativos.
 
@@ -94,7 +94,7 @@ Se consultan los cuatro proveedores y se muestran sus productos, stock y datos o
 Se agrego un formulario para consultar la API de ventas:
 
 - URL: `https://lorenzoc.cl/api/ventas.php`
-- Token: `lidl-sucursales-2024`
+- Token: `TOKEN_VENTAS`
 
 Se pueden revisar:
 
@@ -103,14 +103,14 @@ Se pueden revisar:
 - resumen del dia
 - comparativo total de sucursales
 
-### 5.4 Ejercicios resueltos automaticos
+### 5.4 Panel de stock y logistica
 
-La web incorpora un boton `Ejecutar ejercicios`, que realiza automaticamente:
+La web incorpora un panel operacional para consultar:
 
-- comparacion de stock de proveedores
-- comparativo de sucursales
-- analisis horario
-- cruce simple entre demanda y stock
+- estado del centro de distribucion
+- inventario y alertas
+- stock por sucursal y categoria
+- despachos del dia con trazabilidad
 
 ## 6. Como se hizo
 

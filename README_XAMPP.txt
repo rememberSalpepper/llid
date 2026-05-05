@@ -20,25 +20,28 @@ OPCION 2: XAMPP
 3. Abrir en el navegador:
    http://localhost/lidl-multicloud/
 
-4. Hacer clic en "Configurar enlaces SaaS".
+4. Abrir la seccion "Configuracion".
 
-5. Pegar los enlaces compartidos de OneDrive y Google Drive para:
+5. Pegar endpoints, tokens y enlaces compartidos de OneDrive y Google Drive para:
    - Ventas
    - Proveedores
    - Marketing
 
-6. Probar que cada boton abra la nube correspondiente.
+6. Guardar la configuracion local o crear un archivo config.json a partir de config.example.json.
 
-7. Si alguna nube falla, los archivos Excel siguen disponibles como respaldo local.
+7. Probar que cada boton abra la nube correspondiente.
+
+8. Si alguna nube falla, los archivos Excel siguen disponibles como respaldo local.
 
 PANEL API FUNCIONAL
 - Boton "Cargar 4 proveedores": consume la API real de proveedores.
 - Formulario de ventas: consulta la API real de sucursales.
-- Boton "Ejecutar ejercicios": resuelve comparaciones de stock, sucursales, horas punta y cruce simple demanda-stock.
+- Panel de stock: consulta centro de distribucion, sucursales y despachos.
 
-TOKENS INCLUIDOS EN LA WEB
-- Proveedores: lidl-proveedores-2024
-- Ventas: lidl-sucursales-2024
+CONFIGURACION
+- No hay tokens ni enlaces reales dentro del codigo fuente.
+- config.example.json contiene la estructura esperada sin secretos.
+- config.json queda ignorado por git para uso local.
 
 ARCHIVOS LOCALES INCLUIDOS
 - ventas_clientes_2025.xlsx
@@ -46,6 +49,6 @@ ARCHIVOS LOCALES INCLUIDOS
 - marketing_lidl_2025.xlsx
 
 NOTAS
-- Los enlaces SaaS quedan guardados en el navegador mediante localStorage.
-- Si se desea usar otro equipo para la presentacion, hay que volver a pegarlos en ese navegador.
+- La configuracion guardada desde la interfaz queda en localStorage.
+- Si se desea usar otro equipo para la presentacion, hay que copiar config.json o volver a configurar ese navegador.
 - Las APIs remotas requieren internet para funcionar.

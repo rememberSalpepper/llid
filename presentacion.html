@@ -136,6 +136,30 @@
       font-weight: 700;
     }
 
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: .92rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      background: rgba(0,80,170,.06);
+      color: var(--blue);
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+
     @media (max-width: 900px) {
       .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
       h1 { max-width: 100%; }
@@ -148,21 +172,21 @@
       <div class="hero-grid">
         <div>
           <span class="eyebrow">Presentacion</span>
-          <h1>Lidl Chile hacia una nube hibrida y analitica de demanda.</h1>
+          <h1>Lidl Chile nube hibrida y operacion en tiempo real.</h1>
           <p>
-            Se desarrollo un portal web funcional para acceso documental y luego se extendio a un
-            panel operativo que consume APIs reales de <span class="accent">proveedores</span> y
-            <span class="accent">ventas</span> para apoyar decisiones de abastecimiento.
+            Portal web con acceso documental multicloud e integracion de tres APIs
+            de <span class="accent">proveedores</span>, <span class="accent">ventas</span>
+            y <span class="accent">stock</span> para visibilidad operacional completa.
           </p>
         </div>
         <div class="grid-2">
           <div class="card">
-            <strong>Primera entrega</strong>
-            <p>Repositorio comun con acceso por departamento a OneDrive, Google Drive y archivos Excel locales.</p>
+            <strong>Nube hibrida</strong>
+            <p>Acceso por departamento a OneDrive, Google Drive y respaldo local en servidor.</p>
           </div>
           <div class="card">
-            <strong>Segunda entrega</strong>
-            <p>Panel con integracion API, comparacion de stock, ventas por sucursal y cruce demanda-stock.</p>
+            <strong>Panel operacional</strong>
+            <p>Proveedores, ventas por sucursal, inventario del CD y trazabilidad de despachos.</p>
           </div>
         </div>
       </div>
@@ -174,11 +198,11 @@
       <div class="grid-2">
         <div class="card">
           <strong>Problema inicial</strong>
-          <p>Lidl Chile necesitaba un repositorio comun para Ventas, Proveedores y Marketing, con acceso rapido para revision gerencial el mismo dia.</p>
+          <p>Lidl Chile necesitaba centralizar documentos de Ventas, Proveedores y Marketing en una nube compartida con acceso rapido para revision gerencial.</p>
         </div>
         <div class="card">
           <strong>Evolucion del caso</strong>
-          <p>Despues, el sistema debia proyectar demanda y abastecimiento usando informacion de cuatro proveedores y las ventas de sucursales en Chile.</p>
+          <p>El sistema debia integrar datos de proveedores, ventas y stock para dar visibilidad a la cadena de abastecimiento completa.</p>
         </div>
       </div>
     </section>
@@ -189,38 +213,96 @@
       <div class="grid-3">
         <div class="card">
           <strong>Web funcional</strong>
-          <p>Crear un sitio HTML simple, claro y utilizable en navegador local.</p>
+          <p>Dashboard en HTML, CSS y JS ejecutable en servidor local sin dependencias complejas.</p>
         </div>
         <div class="card">
           <strong>Nube hibrida</strong>
-          <p>Permitir acceso a OneDrive y Google Drive, mas respaldo local de archivos.</p>
+          <p>OneDrive para documentos corporativos, Google Drive para colaboracion y respaldo local.</p>
         </div>
         <div class="card">
           <strong>Industria 4.0</strong>
-          <p>Integrar microservicios y APIs para apoyar decisiones de demanda y reposicion.</p>
+          <p>Tres APIs independientes con autenticacion Bearer Token como base de microservicios.</p>
         </div>
       </div>
     </section>
 
     <section class="slide">
+      <span class="eyebrow">Nube hibrida</span>
+      <h2>Por que dos nubes y respaldo local</h2>
+      <p>Las APIs entregan datos operacionales. Pero la operacion tambien requiere documentos que no vienen de ninguna API.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Capa</th>
+            <th>Servicio</th>
+            <th>Proposito</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="accent">Corporativa</span></td>
+            <td>OneDrive (Microsoft 365)</td>
+            <td>Contratos, reportes, documentos con control de acceso y auditoria</td>
+          </tr>
+          <tr>
+            <td><span class="accent">Colaborativa</span></td>
+            <td>Google Drive</td>
+            <td>Planillas compartidas, materiales de trabajo con edicion en tiempo real</td>
+          </tr>
+          <tr>
+            <td><span class="accent">Local</span></td>
+            <td>Servidor XAMPP / Python</td>
+            <td>Archivos Excel como respaldo sin dependencia de internet</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:14px">Si un servicio falla, los otros siguen operando. Eso es resiliencia.</p>
+    </section>
+
+    <section class="slide">
       <span class="eyebrow">Solucion</span>
-      <h2>Arquitectura propuesta e implementada</h2>
+      <h2>Que construimos</h2>
       <div class="grid-2">
         <div class="card">
-          <strong>Portal web</strong>
+          <strong>Portal multicloud</strong>
           <ul>
             <li>Acceso por area: Ventas, Proveedores y Marketing.</li>
-            <li>Configuracion de enlaces SaaS desde la misma interfaz.</li>
-            <li>Respaldo local de Excel para asegurar continuidad.</li>
+            <li>Botones directos a OneDrive y Google Drive por departamento.</li>
+            <li>Descarga de archivos Excel locales como respaldo.</li>
           </ul>
         </div>
         <div class="card">
-          <strong>Panel API</strong>
+          <strong>Panel operacional</strong>
           <ul>
-            <li>Consulta real de proveedores: lacteos, aves, vacunos y vegetales.</li>
-            <li>Consulta real de ventas: Las Condes, Santiago Centro y Renca.</li>
-            <li>Analisis automatico de ejercicios y cruce demanda-stock.</li>
+            <li>4 proveedores con stock, produccion y calidad en tiempo real.</li>
+            <li>Ventas por sucursal: hora actual, hora especifica o resumen del dia.</li>
+            <li>Stock del CD Pudahuel, inventario de sucursales y despachos.</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <span class="eyebrow">APIs</span>
+      <h2>Tres servicios integrados</h2>
+      <div class="grid-3">
+        <div class="card">
+          <strong>Proveedores</strong>
+          <p>URL: <span class="accent">lorenzoc.cl/api/api.php</span></p>
+          <p>Lacteos, aves, vacunos, vegetales.</p>
+          <p>Stock, produccion, lotes y calidad.</p>
+        </div>
+        <div class="card">
+          <strong>Ventas</strong>
+          <p>URL: <span class="accent">lorenzoc.cl/api/ventas.php</span></p>
+          <p>Las Condes, Santiago Centro, Renca.</p>
+          <p>Transacciones, ticket promedio, top productos.</p>
+        </div>
+        <div class="card">
+          <strong>Stock</strong>
+          <p>URL: <span class="accent">lorenzoc.cl/api/stock.php</span></p>
+          <p>CD Pudahuel, sucursales, despachos.</p>
+          <p>Inventario, turnos, alertas, trazabilidad.</p>
         </div>
       </div>
     </section>
@@ -232,76 +314,93 @@
         <li>
           <div>
             <strong>Revision del material</strong>
-            <p>Se analizo el PPT, los archivos Excel y las guias de las APIs para levantar los requerimientos reales del caso.</p>
+            <p>Se analizo el caso, los archivos Excel y la documentacion de las tres APIs para levantar requerimientos.</p>
           </div>
         </li>
         <li>
           <div>
             <strong>Desarrollo del portal</strong>
-            <p>Se construyo una web en HTML, CSS y JavaScript con acceso a nubes SaaS y descarga de archivos locales.</p>
+            <p>Se construyo un dashboard en HTML, CSS y JavaScript con acceso a nubes SaaS y descarga de archivos locales.</p>
           </div>
         </li>
         <li>
           <div>
-            <strong>Integracion API</strong>
-            <p>Se validaron los endpoints reales de proveedores y ventas usando Bearer Token y se incorporaron al dashboard.</p>
+            <strong>Integracion de servicios</strong>
+            <p>Se conectaron las tres APIs (proveedores, ventas, stock) usando fetch con autenticacion Bearer Token.</p>
           </div>
         </li>
         <li>
           <div>
-            <strong>Analitica funcional</strong>
-            <p>Se agrego un modulo que compara stock, ventas y una proyeccion simple de demanda para sustentar el abastecimiento.</p>
+            <strong>Visualizacion operacional</strong>
+            <p>Se incorporaron graficos, tablas y KPIs para dar visibilidad clara al estado de la cadena de abastecimiento.</p>
           </div>
         </li>
       </ol>
     </section>
 
     <section class="slide">
-      <span class="eyebrow">APIs</span>
-      <h2>Servicios integrados</h2>
-      <div class="grid-2">
-        <div class="card">
-          <strong>API proveedores</strong>
-          <p>URL: <span class="accent">https://lorenzoc.cl/api/api.php</span></p>
-          <p>Token: <span class="accent">lidl-proveedores-2024</span></p>
-          <p>Proveedores: lacteos, aves, vacunos, vegetales.</p>
-        </div>
-        <div class="card">
-          <strong>API ventas</strong>
-          <p>URL: <span class="accent">https://lorenzoc.cl/api/ventas.php</span></p>
-          <p>Token: <span class="accent">lidl-sucursales-2024</span></p>
-          <p>Sucursales: Las Condes, Santiago Centro, Renca y comparativo total.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide">
-      <span class="eyebrow">Demostracion</span>
+      <span class="eyebrow">Demo</span>
       <h2>Como se ejecuta</h2>
       <div class="code">python3 -m http.server 8000</div>
-      <p>Abrir luego <span class="accent">http://localhost:8000</span> y probar:</p>
+      <p>Abrir <span class="accent">http://localhost:8000</span> y probar:</p>
       <ul>
-        <li><span class="accent">Cargar 4 proveedores</span> para ver stock y detalle por proveedor.</li>
-        <li><span class="accent">Consulta por sucursal</span> para revisar ventas por hora o resumen del dia.</li>
-        <li><span class="accent">Ejecutar ejercicios</span> para obtener el analisis del caso automaticamente.</li>
+        <li><span class="accent">Cargar 4 proveedores</span> para ver stock y detalle operativo.</li>
+        <li><span class="accent">Consultar ventas</span> por sucursal, hora o resumen del dia.</li>
+        <li><span class="accent">Consultar stock</span> del CD, sucursales o despachos.</li>
       </ul>
     </section>
 
     <section class="slide">
+      <span class="eyebrow">Mejoras</span>
+      <h2>Que se necesitaria para produccion</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th>Mejora</th>
+            <th>Impacto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Seguridad</td>
+            <td>Tokens dinamicos y login por usuario</td>
+            <td>Control de acceso por rol</td>
+          </tr>
+          <tr>
+            <td>Datos</td>
+            <td>Base de datos propia con historico</td>
+            <td>Analisis de tendencia y prediccion</td>
+          </tr>
+          <tr>
+            <td>Alertas</td>
+            <td>Notificaciones automaticas de stock bajo</td>
+            <td>Reposicion proactiva</td>
+          </tr>
+          <tr>
+            <td>Infraestructura</td>
+            <td>Deploy en cloud (AWS, Azure o GCP)</td>
+            <td>Disponibilidad 24/7</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="slide">
       <span class="eyebrow">Cierre</span>
-      <h2>Resultado final</h2>
+      <h2>Resultado</h2>
       <div class="grid-3">
         <div class="card">
           <strong>Simple</strong>
-          <p>Se puede ejecutar con Python sin necesidad de XAMPP ni base de datos.</p>
+          <p>Se ejecuta con Python sin dependencias. Un comando y funciona.</p>
         </div>
         <div class="card">
           <strong>Funcional</strong>
-          <p>Integra nube hibrida, archivos locales, proveedores y ventas reales.</p>
+          <p>Nube hibrida operativa, tres APIs integradas, datos en tiempo real.</p>
         </div>
         <div class="card">
-          <strong>Defendible</strong>
-          <p>Responde al caso de negocio y deja una base clara para evolucionar a microservicios en tiempo real.</p>
+          <strong>Escalable</strong>
+          <p>Base solida para evolucionar a microservicios con base de datos y alertas.</p>
         </div>
       </div>
     </section>

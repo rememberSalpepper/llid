@@ -1,0 +1,30 @@
+{
+  "cloudLinks": {
+    "ventas": {
+      "onedrive": "",
+      "drive": ""
+    },
+    "proveedores": {
+      "onedrive": "",
+      "drive": ""
+    },
+    "marketing": {
+      "onedrive": "",
+      "drive": ""
+    }
+  },
+  "apis": {
+    "providers": {
+      "baseUrl": "",
+      "token": ""
+    },
+    "sales": {
+      "baseUrl": "",
+      "token": ""
+    },
+    "stock": {
+      "baseUrl": "",
+      "token": ""
+    }
+  }
+}

@@ -3,9 +3,52 @@
 ## APIs utilizadas
 
 - Proveedores: `https://lorenzoc.cl/api/api.php`
-- Token proveedores: `lidl-proveedores-2024`
+- Token proveedores: `TOKEN_PROVEEDORES`
 - Ventas: `https://lorenzoc.cl/api/ventas.php`
-- Token ventas: `lidl-sucursales-2024`
+- Token ventas: `TOKEN_VENTAS`
+
+## Consultas realizadas
+
+### Consultas de proveedores
+
+```bash
+curl -H "Authorization: Bearer TOKEN_PROVEEDORES" "https://lorenzoc.cl/api/api.php?proveedor=lacteos"
+curl -H "Authorization: Bearer TOKEN_PROVEEDORES" "https://lorenzoc.cl/api/api.php?proveedor=aves"
+curl -H "Authorization: Bearer TOKEN_PROVEEDORES" "https://lorenzoc.cl/api/api.php?proveedor=vacunos"
+curl -H "Authorization: Bearer TOKEN_PROVEEDORES" "https://lorenzoc.cl/api/api.php?proveedor=vegetales"
+```
+
+### Consultas de ventas
+
+```bash
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=todas&resumen=1"
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=las_condes&hora=8"
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=las_condes&hora=13"
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=las_condes&hora=19"
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=las_condes&hora=14"
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=santiago_centro&hora=14"
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=renca&hora=14"
+```
+
+### Consultas para validar errores esperados
+
+Sin token:
+
+```bash
+curl "https://lorenzoc.cl/api/api.php?proveedor=lacteos"
+```
+
+Token incorrecto:
+
+```bash
+curl -H "Authorization: Bearer token-invalido" "https://lorenzoc.cl/api/api.php?proveedor=lacteos"
+```
+
+Proveedor invalido:
+
+```bash
+curl -H "Authorization: Bearer TOKEN_PROVEEDORES" "https://lorenzoc.cl/api/api.php?proveedor=carnes"
+```
 
 ## 1. Consultar los cuatro proveedores y comparar los stocks disponibles
 
@@ -15,6 +58,15 @@ Se consumieron los cuatro endpoints de proveedores:
 - `?proveedor=aves`
 - `?proveedor=vacunos`
 - `?proveedor=vegetales`
+
+Consulta aplicada:
+
+```bash
+curl -H "Authorization: Bearer TOKEN_PROVEEDORES" "https://lorenzoc.cl/api/api.php?proveedor=lacteos"
+curl -H "Authorization: Bearer TOKEN_PROVEEDORES" "https://lorenzoc.cl/api/api.php?proveedor=aves"
+curl -H "Authorization: Bearer TOKEN_PROVEEDORES" "https://lorenzoc.cl/api/api.php?proveedor=vacunos"
+curl -H "Authorization: Bearer TOKEN_PROVEEDORES" "https://lorenzoc.cl/api/api.php?proveedor=vegetales"
+```
 
 Resultado observado en la fecha consultada:
 
@@ -32,6 +84,12 @@ Conclusiones:
 - `Vegetales` aumenta su disponibilidad los dias de cosecha fresca.
 
 ## 2. Ejecutar la misma consulta en dos dias distintos y anotar que campos cambiaron
+
+Consulta de referencia:
+
+```bash
+curl -H "Authorization: Bearer TOKEN_PROVEEDORES" "https://lorenzoc.cl/api/api.php?proveedor=vegetales"
+```
 
 Segun la guia y la estructura observada, los datos cambian diariamente. Los campos que pueden variar son:
 
@@ -51,6 +109,12 @@ Interpretacion:
 
 ## 3. Intentar acceder sin el header Authorization y observar el error
 
+Consulta aplicada:
+
+```bash
+curl "https://lorenzoc.cl/api/api.php?proveedor=lacteos"
+```
+
 Respuesta esperada:
 
 ```json
@@ -64,6 +128,12 @@ Conclusion:
 
 ## 4. Enviar un token incorrecto y observar la diferencia con el error 401
 
+Consulta aplicada:
+
+```bash
+curl -H "Authorization: Bearer token-invalido" "https://lorenzoc.cl/api/api.php?proveedor=lacteos"
+```
+
 Respuesta esperada:
 
 ```json
@@ -76,6 +146,12 @@ Diferencia:
 - `403`: el token existe pero no tiene autorizacion valida.
 
 ## 5. Consultar `?proveedor=carnes` y analizar el mensaje de error 404
+
+Consulta aplicada:
+
+```bash
+curl -H "Authorization: Bearer TOKEN_PROVEEDORES" "https://lorenzoc.cl/api/api.php?proveedor=carnes"
+```
 
 Respuesta esperada:
 
@@ -94,6 +170,18 @@ Conclusion:
 
 ## 6. Consultar las 3 sucursales a la misma hora y comparar ticket promedio y transacciones
 
+Consulta sugerida:
+
+```bash
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=todas&hora=14"
+```
+
+Consulta utilizada en la solucion para comparativo general:
+
+```bash
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=todas&resumen=1"
+```
+
 Se recomienda usar la misma hora para las tres sucursales. En la web se resuelve automaticamente con comparativo y resumen.
 
 Observaciones del caso:
@@ -109,6 +197,14 @@ Interpretacion:
 
 ## 7. Consultar la misma sucursal a las 8h, 13h y 19h
 
+Consultas aplicadas:
+
+```bash
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=las_condes&hora=8"
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=las_condes&hora=13"
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=las_condes&hora=19"
+```
+
 Analisis esperado:
 
 - `08:00`: baja actividad
@@ -121,6 +217,13 @@ Conclusion:
 - Esto permite usar la hora punta como base para proyeccion de abastecimiento.
 
 ## 8. Comparar el resumen del dia entre Renca y Las Condes
+
+Consultas aplicadas:
+
+```bash
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=renca&resumen=1"
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=las_condes&resumen=1"
+```
 
 Resultado observado en la fecha consultada:
 
@@ -136,6 +239,18 @@ Conclusion:
 
 ## 9. Cruzar datos con la API de proveedores: el stock disponible alcanza para la demanda del dia
 
+Consultas aplicadas para el cruce:
+
+```bash
+curl -H "Authorization: Bearer TOKEN_PROVEEDORES" "https://lorenzoc.cl/api/api.php?proveedor=lacteos"
+curl -H "Authorization: Bearer TOKEN_PROVEEDORES" "https://lorenzoc.cl/api/api.php?proveedor=aves"
+curl -H "Authorization: Bearer TOKEN_PROVEEDORES" "https://lorenzoc.cl/api/api.php?proveedor=vacunos"
+curl -H "Authorization: Bearer TOKEN_PROVEEDORES" "https://lorenzoc.cl/api/api.php?proveedor=vegetales"
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=las_condes&hora=14"
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=santiago_centro&hora=14"
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=renca&hora=14"
+```
+
 En la solucion implementada se hizo una proyeccion simple:
 
 - Se toma la demanda observada a las `14:00` en las tres sucursales.
@@ -149,6 +264,12 @@ Interpretacion:
 - Si `stock < proyeccion`, se recomienda reposicion.
 
 ## 10. Ejecutar `?sucursal=todas&resumen=1` y construir tabla comparativa
+
+Consulta aplicada:
+
+```bash
+curl -H "Authorization: Bearer TOKEN_VENTAS" "https://lorenzoc.cl/api/ventas.php?sucursal=todas&resumen=1"
+```
 
 Resultado observado:
 

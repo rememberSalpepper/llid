@@ -3,193 +3,256 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lidl Chile | Nube Hibrida</title>
+  <title>Lidl Chile | Centro de Control Operacional</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="page-shell">
-    <header class="hero">
-      <div class="hero__brand">Lidl Chile · Portal Multicloud</div>
-      <h1>Nube hibrida simple, funcional y lista para revision gerencial.</h1>
-      <p>
-        Acceso centralizado a archivos de <strong>Ventas</strong>, <strong>Proveedores</strong> y
-        <strong>Marketing</strong> usando <strong>OneDrive</strong>, <strong>Google Drive</strong>
-        y respaldos locales dentro del servidor XAMPP.
-      </p>
 
-      <div class="hero__actions">
-        <a class="button button--primary" href="#departamentos">Ver departamentos</a>
-        <button class="button button--secondary" type="button" id="toggleConfig">
-          Configurar enlaces SaaS
-        </button>
+  <nav class="topnav">
+    <div class="topnav__inner">
+      <a href="#hero" class="topnav__brand">
+        <span class="topnav__logo">LIDL</span>
+        <span class="topnav__title">Centro de Control</span>
+      </a>
+      <div class="topnav__links">
+        <a href="#departamentos">Multicloud</a>
+        <a href="#api-panel">Proveedores</a>
+        <a href="#ventas">Ventas</a>
+        <a href="#stock">Stock</a>
       </div>
+    </div>
+  </nav>
 
+  <div class="page-shell">
+
+    <header class="hero" id="hero">
+      <div class="hero__top">
+        <div class="hero__badge">
+          <span class="pulse-dot"></span>
+          En linea
+        </div>
+      </div>
+      <h1>Centro de Control<br><span class="hero__accent">Operaciones &amp; Abastecimiento</span></h1>
+      <p>
+        Gestion multicloud con integracion de APIs de proveedores, ventas y logistica.
+      </p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="#departamentos">Departamentos</a>
+        <a class="button button--outline" href="#api-panel">Proveedores</a>
+        <a class="button button--outline" href="#ventas">Ventas</a>
+        <a class="button button--outline" href="#stock">Stock</a>
+      </div>
       <div class="status-grid">
         <article>
-          <span>Servidor</span>
-          <strong>Python simple + XAMPP</strong>
+          <span class="status-indicator status-indicator--on"></span>
+          <div>
+            <small>Arquitectura</small>
+            <strong>HTML + CSS + JS</strong>
+          </div>
         </article>
         <article>
-          <span>Arquitectura</span>
-          <strong>HTML + CSS + JS</strong>
+          <span class="status-indicator status-indicator--on"></span>
+          <div>
+            <small>Nube hibrida</small>
+            <strong>OneDrive + Google Drive</strong>
+          </div>
         </article>
         <article>
-          <span>Acceso</span>
-          <strong>OneDrive + Drive + Excel local</strong>
+          <span class="status-indicator status-indicator--on"></span>
+          <div>
+            <small>APIs activas</small>
+            <strong>3 microservicios</strong>
+          </div>
+        </article>
+        <article>
+          <span class="status-indicator status-indicator--on"></span>
+          <div>
+            <small>Servidor</small>
+            <strong>Python + XAMPP</strong>
+          </div>
         </article>
       </div>
     </header>
 
     <main>
-      <section class="config-panel hidden" id="configPanel">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Configuracion rapida</p>
-            <h2>Enlaces de OneDrive y Google Drive</h2>
-          </div>
-          <p class="section-note">Pega los enlaces compartidos de cada carpeta y quedaran guardados en este navegador.</p>
+
+      <!-- Supply Chain Flow -->
+      <section class="flow-section">
+        <div class="flow-header">
+          <span class="section-tag">Flujo operativo</span>
+          <span class="flow-label">Cadena de abastecimiento Lidl Chile</span>
         </div>
-
-        <form id="cloudForm" class="config-grid">
-          <label>
-            <span>Ventas · OneDrive</span>
-            <input type="url" name="ventas_onedrive" placeholder="https://...">
-          </label>
-          <label>
-            <span>Ventas · Google Drive</span>
-            <input type="url" name="ventas_drive" placeholder="https://...">
-          </label>
-          <label>
-            <span>Proveedores · OneDrive</span>
-            <input type="url" name="proveedores_onedrive" placeholder="https://...">
-          </label>
-          <label>
-            <span>Proveedores · Google Drive</span>
-            <input type="url" name="proveedores_drive" placeholder="https://...">
-          </label>
-          <label>
-            <span>Marketing · OneDrive</span>
-            <input type="url" name="marketing_onedrive" placeholder="https://...">
-          </label>
-          <label>
-            <span>Marketing · Google Drive</span>
-            <input type="url" name="marketing_drive" placeholder="https://...">
-          </label>
-
-          <div class="config-actions">
-            <button class="button button--primary" type="submit">Guardar enlaces</button>
-            <button class="button button--ghost" type="button" id="clearConfig">Limpiar</button>
+        <div class="flow-pipeline">
+          <div class="flow-step">
+            <div class="flow-step__icon flow-step__icon--prov">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20V8l7-5 7 5v12"/><path d="M9 20v-4h6v4"/><path d="M9 12h.01"/><path d="M15 12h.01"/></svg>
+            </div>
+            <strong>Proveedores</strong>
+            <small>Lacteos, Aves, Vacunos, Vegetales</small>
           </div>
-        </form>
+          <div class="flow-connector"><span></span></div>
+          <div class="flow-step">
+            <div class="flow-step__icon flow-step__icon--cd">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <strong>CD Pudahuel</strong>
+            <small>Centro de distribucion</small>
+          </div>
+          <div class="flow-connector"><span></span></div>
+          <div class="flow-step">
+            <div class="flow-step__icon flow-step__icon--suc">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <strong>Sucursales</strong>
+            <small>Las Condes, Stgo Centro, Renca</small>
+          </div>
+          <div class="flow-connector"><span></span></div>
+          <div class="flow-step">
+            <div class="flow-step__icon flow-step__icon--venta">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </div>
+            <strong>Punto de Venta</strong>
+            <small>Transaccion al cliente final</small>
+          </div>
+        </div>
       </section>
 
+      <!-- Departments -->
       <section class="departments" id="departamentos">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Acceso por area</p>
-            <h2>Repositorio compartido de la operacion</h2>
+            <span class="section-tag">Nube hibrida</span>
+            <h2>Repositorio multicloud por area</h2>
           </div>
-          <p class="section-note">Cada departamento dispone de acceso a nube y a un archivo de respaldo alojado en el servidor.</p>
+          <p class="section-note">Acceso a nube corporativa y respaldo local por departamento.</p>
         </div>
-
         <div class="cards">
           <article class="card card--ventas" data-department="ventas">
-            <div class="card__top">
-              <span class="pill">Ventas</span>
-              <strong>Clientes y operacion comercial</strong>
+            <div class="card__header">
+              <span class="card__icon card__icon--ventas">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+              </span>
+              <span class="card__badge">Ventas</span>
             </div>
-            <p>Consulta el archivo base de clientes 2025 o abre la carpeta compartida en la nube corporativa.</p>
+            <strong class="card__title">Clientes y operacion comercial</strong>
+            <p>Archivo base de clientes 2025 y carpetas compartidas en nube corporativa.</p>
             <div class="cloud-links">
-              <a class="button button--cloud" data-link="ventas_onedrive" href="#">Abrir OneDrive</a>
-              <a class="button button--cloud-alt" data-link="ventas_drive" href="#">Abrir Google Drive</a>
+              <a class="button button--cloud" data-link="ventas_onedrive" href="#">OneDrive</a>
+              <a class="button button--cloud-alt" data-link="ventas_drive" href="#">Google Drive</a>
             </div>
-            <a class="file-link" href="ventas_clientes_2025.xlsx" download>Descargar respaldo local Excel</a>
+            <a class="file-link" href="ventas_clientes_2025.xlsx" download>Descargar Excel local</a>
             <small class="link-status" data-status="ventas"></small>
           </article>
 
           <article class="card card--proveedores" data-department="proveedores">
-            <div class="card__top">
-              <span class="pill">Proveedores</span>
-              <strong>Abastecimiento y documentos</strong>
+            <div class="card__header">
+              <span class="card__icon card__icon--proveedores">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              </span>
+              <span class="card__badge">Proveedores</span>
             </div>
-            <p>Accede a la base de proveedores del supermercado y a las carpetas colaborativas en ambas nubes.</p>
+            <strong class="card__title">Abastecimiento y documentos</strong>
+            <p>Base de proveedores del supermercado y carpetas colaborativas en ambas nubes.</p>
             <div class="cloud-links">
-              <a class="button button--cloud" data-link="proveedores_onedrive" href="#">Abrir OneDrive</a>
-              <a class="button button--cloud-alt" data-link="proveedores_drive" href="#">Abrir Google Drive</a>
+              <a class="button button--cloud" data-link="proveedores_onedrive" href="#">OneDrive</a>
+              <a class="button button--cloud-alt" data-link="proveedores_drive" href="#">Google Drive</a>
             </div>
-            <a class="file-link" href="proveedores_supermercado_2025.xlsx" download>Descargar respaldo local Excel</a>
+            <a class="file-link" href="proveedores_supermercado_2025.xlsx" download>Descargar Excel local</a>
             <small class="link-status" data-status="proveedores"></small>
           </article>
 
           <article class="card card--marketing" data-department="marketing">
-            <div class="card__top">
-              <span class="pill">Marketing</span>
-              <strong>Campanas y visibilidad comercial</strong>
+            <div class="card__header">
+              <span class="card__icon card__icon--marketing">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </span>
+              <span class="card__badge">Marketing</span>
             </div>
-            <p>Ingresa a los materiales del area de marketing o descarga la planilla alojada en el servidor local.</p>
+            <strong class="card__title">Campanas y visibilidad</strong>
+            <p>Materiales del area de marketing y planilla alojada en el servidor local.</p>
             <div class="cloud-links">
-              <a class="button button--cloud" data-link="marketing_onedrive" href="#">Abrir OneDrive</a>
-              <a class="button button--cloud-alt" data-link="marketing_drive" href="#">Abrir Google Drive</a>
+              <a class="button button--cloud" data-link="marketing_onedrive" href="#">OneDrive</a>
+              <a class="button button--cloud-alt" data-link="marketing_drive" href="#">Google Drive</a>
             </div>
-            <a class="file-link" href="marketing_lidl_2025.xlsx" download>Descargar respaldo local Excel</a>
+            <a class="file-link" href="marketing_lidl_2025.xlsx" download>Descargar Excel local</a>
             <small class="link-status" data-status="marketing"></small>
           </article>
         </div>
       </section>
 
-      <section class="info-strip">
-        <article>
-          <h3>Como usarla</h3>
-          <p>1. Ejecuta <code>python3 -m http.server 8000</code>. 2. Abre <code>http://localhost:8000</code>. 3. Configura los enlaces compartidos. 4. Consulta APIs y presenta el dashboard.</p>
-        </article>
-        <article>
-          <h3>Ventaja</h3>
-          <p>La web funciona aun sin backend porque los accesos SaaS se guardan en el navegador y los Excel quedan disponibles como respaldo local.</p>
-        </article>
+      <!-- Integrations -->
+      <section class="settings-section settings-section--compact" id="integraciones">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Integraciones</span>
+            <h2>Estado de conexiones</h2>
+          </div>
+          <p class="section-note">Servicios cargados automaticamente desde configuracion externa.</p>
+        </div>
+
+        <div class="mini-stats" id="configStatus">
+          <article>
+            <span>APIs</span>
+            <strong>Sin configurar</strong>
+          </article>
+          <article>
+            <span>Nube documental</span>
+            <strong>Sin configurar</strong>
+          </article>
+          <article>
+            <span>Origen</span>
+            <strong>Formulario local</strong>
+          </article>
+        </div>
       </section>
 
+      <!-- API Providers -->
       <section class="api-section" id="api-panel">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Industria 4.0</p>
-            <h2>Panel API de proveedores y ventas</h2>
+            <span class="section-tag">Industria 4.0 · Proveedores</span>
+            <h2>Panel API de proveedores</h2>
           </div>
-          <p class="section-note">Consumo directo de las APIs reales de Lidl para proveedores agricolas y ventas de sucursales en Chile.</p>
+          <p class="section-note">Stock, productos y detalle operativo de cada proveedor.</p>
         </div>
 
         <div class="api-actions">
           <button class="button button--primary" type="button" id="loadProviders">Cargar 4 proveedores</button>
-          <button class="button button--secondary" type="button" id="runExercises">Ejecutar ejercicios</button>
         </div>
 
         <div class="mini-stats" id="providerStats">
           <article>
-            <span>Estado proveedores</span>
-            <strong>Pendiente</strong>
+            <span>Proveedores</span>
+            <strong>Sin consultar</strong>
           </article>
           <article>
             <span>Mayor stock</span>
-            <strong>Sin calcular</strong>
+            <strong>--</strong>
           </article>
           <article>
-            <span>Demanda edge</span>
-            <strong>Sin calcular</strong>
+            <span>Productos</span>
+            <strong>--</strong>
           </article>
+        </div>
+
+        <div class="chart-container hidden" id="providerChartWrap">
+          <canvas id="providerChart"></canvas>
         </div>
 
         <div class="provider-grid" id="providerGrid"></div>
       </section>
 
-      <section class="sales-section">
+      <!-- Sales -->
+      <section class="sales-section" id="ventas">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Ventas</p>
-            <h2>Consulta por sucursal</h2>
+            <span class="section-tag">Ventas por sucursal</span>
+            <h2>Consulta de ventas en tiempo real</h2>
           </div>
-          <p class="section-note">Permite revisar hora actual, una hora especifica o el resumen del dia por sucursal.</p>
+          <p class="section-note">Consulta por sucursal, hora o resumen diario.</p>
         </div>
 
         <form class="sales-form" id="salesForm">
@@ -202,7 +265,6 @@
               <option value="todas">Todas</option>
             </select>
           </label>
-
           <label>
             <span>Modo</span>
             <select name="modo" id="salesMode">
@@ -211,41 +273,100 @@
               <option value="resumen">Resumen del dia</option>
             </select>
           </label>
-
           <label>
             <span>Hora (08-19)</span>
             <input type="number" name="hora" min="8" max="19" value="14" id="salesHour">
           </label>
-
-          <div class="config-actions">
+          <div class="form-actions">
             <button class="button button--primary" type="submit">Consultar ventas</button>
           </div>
         </form>
 
         <div class="sales-result" id="salesResult">
-          <p class="empty-state">Aun no se consulta ninguna sucursal.</p>
+          <p class="empty-state">Selecciona una sucursal y consulta.</p>
         </div>
       </section>
 
-      <section class="exercise-section">
+      <!-- Stock -->
+      <section class="stock-section" id="stock">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Analisis</p>
-            <h2>Ejercicios sugeridos resueltos</h2>
+            <span class="section-tag">Stock y logistica</span>
+            <h2>Inventario y despachos</h2>
           </div>
-          <p class="section-note">Comparacion de stocks, sucursales, picos horarios y cruce simple entre demanda observada y stock disponible.</p>
+          <p class="section-note">Centro de distribucion, stock de sucursales y trazabilidad de despachos.</p>
         </div>
 
-        <div class="exercise-grid" id="exerciseGrid">
-          <article class="exercise-card">
-            <h3>Listo para ejecutar</h3>
-            <p>Presiona <strong>Ejecutar ejercicios</strong> para cargar automaticamente las comparaciones del caso.</p>
+        <form class="stock-form" id="stockForm">
+          <label>
+            <span>Vista</span>
+            <select name="vista" id="stockView">
+              <option value="cd">Centro de distribucion</option>
+              <option value="local">Stock sucursales</option>
+              <option value="despachos">Despachos del dia</option>
+            </select>
+          </label>
+          <label>
+            <span>Detalle</span>
+            <select name="detalle" id="stockDetail">
+              <option value="estado">Estado general CD</option>
+              <option value="resumen">Inventario CD del dia</option>
+              <option value="operaciones">Operaciones turno actual</option>
+              <option value="turno_1">Detalle turno 1</option>
+              <option value="turno_2">Detalle turno 2</option>
+              <option value="turno_3">Detalle turno 3</option>
+            </select>
+          </label>
+          <label>
+            <span>Sucursal</span>
+            <select name="sucursal" id="stockBranch">
+              <option value="todas">Todas</option>
+              <option value="las_condes">Las Condes</option>
+              <option value="santiago_centro">Santiago Centro</option>
+              <option value="renca">Renca</option>
+            </select>
+          </label>
+          <label>
+            <span>Categoria</span>
+            <select name="categoria" id="stockCategory">
+              <option value="">Todas</option>
+              <option value="Lácteos">Lacteos</option>
+              <option value="Carnes y Aves">Carnes y Aves</option>
+              <option value="Frutas y Verduras">Frutas y Verduras</option>
+            </select>
+          </label>
+          <div class="form-actions">
+            <button class="button button--primary" type="submit">Consultar stock</button>
+          </div>
+        </form>
+
+        <div class="mini-stats" id="stockStats">
+          <article>
+            <span>Stock</span>
+            <strong>Sin consultar</strong>
+          </article>
+          <article>
+            <span>Centro distribucion</span>
+            <strong>--</strong>
+          </article>
+          <article>
+            <span>Despachos</span>
+            <strong>--</strong>
           </article>
         </div>
+
+        <div class="stock-result" id="stockResult">
+          <p class="empty-state">Selecciona una vista y consulta.</p>
+        </div>
       </section>
+
     </main>
+
+    <footer class="footer"></footer>
+
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
